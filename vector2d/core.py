@@ -23,4 +23,6 @@ class Vector2D:
 
     def __mul__(self,k):
         return Vector2D(k*self.x,k*self.y)
-    
+
+    def __sub__(self, other):
+        return Vector2D(self.x - other.x , self.y - other.y)

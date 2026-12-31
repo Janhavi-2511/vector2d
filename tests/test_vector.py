@@ -65,9 +65,28 @@ def test_vector_equality_with_same_instance():
     v = Vector2D(1, 2)
     assert v == v   
 
-def inputs_dont_change_after_operations():
+def test_inputs_dont_change_after_addition():
     v1 = Vector2D(1, 2)
     v2 = Vector2D(3, 4)
     result = v1 + v2
+    assert v1 == Vector2D(1, 2)
+    assert v2 == Vector2D(3, 4)
+
+def test_vector_subtraction():
+    v1 = Vector2D(1, 2)
+    v2 = Vector2D(3, 4)
+    result = v2 - v1
+    assert result == Vector2D(2, 2)
+
+def test_vector_subtraction_with_negative_values():
+    v1 = Vector2D(-1, -2)
+    v2 = Vector2D(-3, -4)
+    result = v1 - v2
+    assert result == Vector2D(2, 2)
+
+def test_inputs_dont_change_after_subtraction():
+    v1 = Vector2D(1, 2)
+    v2 = Vector2D(3, 4)
+    result = v2 - v1
     assert v1 == Vector2D(1, 2)
     assert v2 == Vector2D(3, 4)
